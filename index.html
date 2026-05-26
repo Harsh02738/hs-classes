@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HS Tuition Classes — Shah Haniksha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+    ============================================= */
+    :root {
+      --navy:       #1a3a6b;
+      --navy-dark:  #0f2347;
+      --navy-deep:  #091830;
+      --gold:       #c9a020;
+      --gold-light: #e8b830;
+      --gold-pale:  #f5d878;
+      --cream:      #fdf8f0;
+      --cream-mid:  #f7edda;
+      --cream-dark: #f0e0c0;
+      --card-bg:    #fef5e4;
+      --white:      #ffffff;
+      --text-dark:  #1a1a2e;
+      --text-mid:   #445;
+      --text-light: #778;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; }
+    img, svg { display: block; }
+
+    /* =============================================
+       SCROLL REVEAL SYSTEM
+    ============================================= */
+    .sr { opacity: 0; transform: translateY(50px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .sr.up   { transform: translateY(50px); }
+    .sr.left { transform: translateX(-50px); }
+    .sr.right{ transform: translateX(50px); }
+    .sr.scale{ transform: scale(.88); }
+    .sr.on   { opacity: 1; transform: none; }
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+    .d4 { transition-delay: .4s; }
+    .d5 { transition-delay: .5s; }
+    .d6 { transition-delay: .6s; }
+
+    /* =============================================
+       HERO — full-viewport
+    ============================================= */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 5rem 1.5rem 6rem;
+      background: var(--cream);
+    }
+
+    /* Animated radial glow background */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,160,32,.10) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(26,58,107,.06) 0%, transparent 60%),
+        linear-gradient(160deg, #fdf8f0 0%, #f7edda 40%, #fdf8f0 70%, #f0e4cc 100%);
+      background-size: 100% 100%, 100% 100%, 200% 200%;
+      animation: heroBg 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroBg {
+      0%   { background-position: 0 0, 0 0, 0% 50%; }
+      100% { background-position: 0 0, 0 0, 100% 50%; }
+    }
+
+    /* Top-right leaf cluster */
+    .leaf-tr {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: clamp(160px, 24vw, 260px);
+      pointer-events: none;
+      animation: leafSway1 7s ease-in-out infinite;
+      transform-origin: 30% 80%;
+      z-index: 1;
+    }
+    /* Bottom-left leaf cluster */
+    .leaf-bl {
+      position: absolute;
+      bottom: -30px;
+      left: -30px;
+      width: clamp(140px, 20vw, 220px);
+      pointer-events: none;
+      animation: leafSway2 8s ease-in-out infinite;
+      transform-origin: 70% 20%;
+      z-index: 1;
+    }
+    @keyframes leafSway1 {
+      0%,100% { transform: rotate(-4deg) translateY(0); }
+      50%      { transform: rotate( 3deg) translateY(-12px); }
+    }
+    @keyframes leafSway2 {
+      0%,100% { transform: rotate( 4deg) translateY(0); }
+      50%      { transform: rotate(-3deg) translateY(-10px); }
+    }
+
+    /* Gold particle dots */
+    .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,160,32,.55), rgba(201,160,32,.05));
+      animation: rise linear infinite;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      8%   { opacity: 1; }
+      92%  { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* Three-column hero layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: clamp(1rem, 4vw, 3rem);
+      width: 100%;
+      max-width: 960px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Quote blocks */
+    .q-block { display: flex; flex-direction: column; gap: .45rem; }
+    .q-block.q-right { text-align: right; align-items: flex-end; }
+
+    .q-open  { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; line-height: .4; color: var(--navy); opacity: .6; }
+    .q-close { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; line-height: .4; color: var(--navy); opacity: .6; align-self: flex-end; }
+    .q-text  { font-size: .78rem; line-height: 1.65; color: var(--navy); opacity: .72; font-style: italic; max-width: 155px; margin-top: .4rem; }
+    .q-rule  { width: 50px; height: 1.5px; background: var(--gold); margin-top: .5rem; }
+    .q-dots  { display: flex; flex-direction: column; gap: 4px; margin-top: .4rem; }
+    .q-dot   { width: 5px; height: 5px; background: var(--navy); opacity: .3; border-radius: 50%; }
+
+    /* Logo column */
+    .logo-col { display: flex; flex-direction: column; align-items: center; gap: .4rem; }
+
+    .logo-icon-wrap {
+      width: 72px; height: 72px;
+      background: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(201,160,32,.25), 0 0 0 6px rgba(201,160,32,.08);
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+    @keyframes iconFloat {
+      0%,100% { transform: translateY(0); box-shadow: 0 4px 20px rgba(201,160,32,.25), 0 0 0 6px rgba(201,160,32,.08); }
+      50%      { transform: translateY(-8px); box-shadow: 0 14px 30px rgba(201,160,32,.3), 0 0 0 6px rgba(201,160,32,.12); }
+    }
+
+    /* HS shimmer monogram */
+    .hs-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(88px, 17vw, 158px);
+      font-weight: 700;
+      line-height: .85;
+      letter-spacing: -6px;
+      background: linear-gradient(90deg,
+        var(--navy) 0%,
+        var(--navy) 25%,
+        var(--gold-light) 45%,
+        var(--gold-pale) 50%,
+        var(--gold-light) 55%,
+        var(--navy) 75%,
+        var(--navy) 100%
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 4s linear infinite;
+    }
+    @keyframes textShimmer {
+      0%   { background-position: 150% center; }
+      100% { background-position: -150% center; }
+    }
+
+    /* Scroll caret */
+    .scroll-caret {
+      position: absolute; bottom: 2.2rem; left: 50%; transform: translateX(-50%);
+      z-index: 3;
+      animation: caretBounce 1.6s ease-in-out infinite;
+    }
+    @keyframes caretBounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(9px); }
+    }
+
+    /* =============================================
+       TITLE SECTION
+    ============================================= */
+    .title-sec {
+      padding: clamp(3rem, 6vw, 5rem) 1.5rem;
+      text-align: center;
+      background: var(--cream);
+      position: relative;
+    }
+    .title-sec::before {
+      content: '';
+      position: absolute; top: 0; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .tc-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .name-row {
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+      margin: .6rem 0 1.6rem;
+    }
+    .nr-line {
+      flex: 1; max-width: 110px; height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .nr-line.r { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    .tc-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .board-badge {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(.72rem, 1.8vw, .92rem);
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      padding: 1rem 2.2rem;
+      border-radius: 10px;
+      line-height: 2;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(26,58,107,.22);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .board-badge:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(26,58,107,.28);
+    }
+
+    /* =============================================
+       FEATURES SECTION
+    ============================================= */
+    .feat-sec {
+      padding: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+      background: var(--cream);
+    }
+    .feat-inner { max-width: 680px; margin: 0 auto; }
+
+    .feat-header { text-align: center; margin-bottom: 1.6rem; }
+    .feat-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #b8880e 0%, #e8b830 40%, #d4a017 60%, #b8880e 100%);
+      background-size: 200% 100%;
+      animation: pillShimmer 3.5s ease infinite;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      padding: .55rem 2.2rem;
+      border-radius: 40px;
+      box-shadow: 0 4px 16px rgba(201,160,32,.35);
+    }
+    @keyframes pillShimmer {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+
+    .feat-box {
+      border: 1.5px solid rgba(26,58,107,.15);
+      border-radius: 18px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 6px 30px rgba(26,58,107,.08);
+    }
+
+    .feat-row {
+      display: flex;
+      align-items: center;
+      gap: 1.3rem;
+      padding: 1.4rem 1.8rem;
+      border-left: 4px solid transparent;
+      transition: background .28s ease, border-color .28s ease, transform .28s cubic-bezier(.16,1,.3,1);
+      cursor: default;
+      position: relative;
+    }
+    .feat-row:not(:last-child) {
+      border-bottom: 1px solid rgba(26,58,107,.08);
+    }
+    .feat-row:hover {
+      background: #fffbf2;
+      border-left-color: var(--gold);
+      transform: translateX(5px);
+    }
+
+    .feat-icon {
+      flex-shrink: 0;
+      width: 58px; height: 58px;
+      background: var(--card-bg);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease;
+    }
+    .feat-row:hover .feat-icon {
+      transform: scale(1.12) rotate(-4deg);
+      box-shadow: 0 6px 18px rgba(201,160,32,.25);
+    }
+    .feat-icon svg { width: 28px; height: 28px; }
+
+    .feat-copy h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: .94rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: .5px;
+      margin-bottom: .22rem;
+    }
+    .feat-copy p { font-size: .82rem; color: var(--text-light); line-height: 1.55; }
+
+    /* =============================================
+       QUOTE SECTION
+    ============================================= */
+    .quote-sec {
+      padding: clamp(3rem, 6vw, 5rem) 1.5rem;
+      background: var(--cream-mid);
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-sec::before, .quote-sec::after {
+      content: '';
+      position: absolute; left: 8%; right: 8%; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,160,32,.5), transparent);
+    }
+    .quote-sec::before { top: 0; }
+    .quote-sec::after  { bottom: 0; }
+
+    /* large bg quote decorations */
+    .quote-sec-bg-l, .quote-sec-bg-r {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18rem;
+      color: rgba(201,160,32,.06);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+    .quote-sec-bg-l { top: -3rem; left: -1rem; }
+    .quote-sec-bg-r { bottom: -3rem; right: -1rem; }
+
+    .quote-inner {
+      max-width: 640px; margin: 0 auto;
+      text-align: center; position: relative; z-index: 1;
+    }
+    .big-lq, .big-rq {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 5.5rem);
+      line-height: .4;
+      color: var(--gold);
+      opacity: .4;
+      display: inline-block;
+    }
+    .big-lq { vertical-align: top; margin-right: .1rem; }
+    .big-rq { vertical-align: bottom; margin-left: .1rem; }
+
+    .quote-body {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.15rem, 2.8vw, 1.7rem);
+      color: var(--navy);
+      line-height: 1.65;
+      display: inline;
+    }
+
+    /* =============================================
+       LOCATION & MODE SECTION
+    ============================================= */
+    .loc-sec {
+      padding: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+      background: var(--cream);
+    }
+    .loc-inner { max-width: 680px; margin: 0 auto; }
+
+    .loc-card {
+      display: grid;
+      grid-template-columns: 1fr 1.5px 1fr;
+      background: white;
+      border: 1.5px solid rgba(201,160,32,.3);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 28px rgba(26,58,107,.08);
+    }
+    .loc-divider { background: rgba(201,160,32,.25); }
+
+    .loc-col {
+      padding: 2.2rem 1.6rem;
+      display: flex; flex-direction: column; align-items: center;
+      gap: .55rem; text-align: center;
+    }
+    .loc-icon-wrap {
+      width: 48px; height: 48px;
+      background: var(--card-bg); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .3s ease;
+    }
+    .loc-col:hover .loc-icon-wrap { transform: scale(1.1); }
+    .loc-icon-wrap svg { width: 22px; height: 22px; fill: var(--navy); }
+
+    .loc-lbl {
+      font-family: 'Inter', sans-serif;
+      font-size: .65rem; font-weight: 700;
+      letter-spacing: 2.5px; color: var(--navy);
+      text-transform: uppercase;
+    }
+    .loc-val { font-size: .82rem; color: var(--text-light); line-height: 1.6; }
+
+    .eng-badge {
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+      margin: 1.6rem auto 0;
+      width: fit-content;
+      background: white;
+      border: 1.5px solid rgba(201,160,32,.35);
+      border-radius: 40px;
+      padding: .55rem 1.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: 1.5px; color: var(--navy);
+      box-shadow: 0 3px 14px rgba(201,160,32,.14);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .eng-badge:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,160,32,.22); }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    .contact-sec {
+      padding: 4rem 1.5rem 0;
+      background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy-deep) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Gold top accent bar */
+    .contact-sec::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold-pale), var(--gold-light), var(--gold));
+      background-size: 200% 100%;
+      animation: topBarSlide 5s linear infinite;
+    }
+    @keyframes topBarSlide {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Decorative background circles */
+    .contact-sec::after {
+      content: '';
+      position: absolute; bottom: 0; right: 0;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,160,32,.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .phone-pulse-wrap {
+      display: inline-flex; position: relative; margin-bottom: 1.2rem;
+    }
+    .phone-btn-icon {
+      width: 58px; height: 58px;
+      background: rgba(255,255,255,.1);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .phone-btn-icon svg { width: 24px; height: 24px; fill: white; }
+    .pulse-ring {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(201,160,32,.5);
+      animation: pulseRing 2.2s ease-out infinite;
+    }
+    .pulse-ring:nth-child(2) { animation-delay: .7s; }
+    .pulse-ring:nth-child(3) { animation-delay: 1.4s; }
+    @keyframes pulseRing {
+      0%   { transform: scale(1);   opacity: 1; }
+      100% { transform: scale(2.6); opacity: 0; }
+    }
+
+    .contact-lbl {
+      font-family: 'Inter', sans-serif;
+      font-size: .7rem; font-weight: 600;
+      letter-spacing: 3px; color: rgba(255,255,255,.45);
+      text-transform: uppercase; margin-bottom: .4rem;
+    }
+    .contact-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 9vw, 5rem);
+      font-weight: 700; color: white; letter-spacing: 3px; line-height: 1;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 20px rgba(201,160,32,.2);
+    }
+    .contact-num a { color: inherit; }
+
+    .cta-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+
+    .btn-call {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: linear-gradient(135deg, #c9a020, #e8b830);
+      color: white;
+      font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 700;
+      padding: .85rem 2.2rem; border-radius: 50px;
+      letter-spacing: .5px;
+      box-shadow: 0 5px 20px rgba(201,160,32,.45);
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+    }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: #25D366;
+      color: white;
+      font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 700;
+      padding: .85rem 2.2rem; border-radius: 50px;
+      letter-spacing: .5px;
+      box-shadow: 0 5px 20px rgba(37,211,102,.4);
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+    }
+    .btn-call:hover, .btn-wa:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+    }
+
+    .footer-bar {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 1.2rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.25);
+      letter-spacing: .5px;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 700px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.2rem;
+      }
+      .q-block, .q-block.q-right {
+        align-items: center; text-align: center;
+      }
+      .q-text { max-width: 90%; }
+      .logo-col { order: -1; }
+      .q-dots { display: none; }
+      .hs-text { font-size: clamp(80px, 26vw, 120px); }
+      .board-badge { letter-spacing: .8px; padding: .9rem 1.2rem; }
+      .loc-card { grid-template-columns: 1fr; }
+      .loc-divider { height: 1.5px; }
+      .feat-row { padding: 1.1rem 1.1rem; }
+    }
+
+    @media (max-width: 420px) {
+      .feat-sec, .title-sec, .quote-sec, .loc-sec { padding: 2rem 1rem; }
+      .contact-sec { padding: 3rem 1rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================
+     HERO
+============================================ -->
+<section class="hero" id="top">
+
+  <!-- Background particles container -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Top-right leaf -->
+  <svg class="leaf-tr" viewBox="0 0 240 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M195 15 C155 50, 80 100, 100 220 C120 340, 195 355, 215 250 C235 140, 210 70, 195 15Z"
+          fill="rgba(120,160,210,.14)" stroke="rgba(100,145,200,.28)" stroke-width="1.5"/>
+    <path d="M195 15 L100 220" stroke="rgba(100,145,200,.25)" stroke-width="1.5"/>
+    <path d="M155 70  C165 95,  142 118, 128 140" stroke="rgba(100,145,200,.18)" stroke-width="1.2" fill="none"/>
+    <path d="M175 105 C183 128, 162 148, 148 168" stroke="rgba(100,145,200,.18)" stroke-width="1.2" fill="none"/>
+    <path d="M200 195 C180 178, 158 174, 136 170" stroke="rgba(100,145,200,.22)" stroke-width="1.5" fill="none"/>
+    <path d="M208 230 C188 215, 165 212, 142 208" stroke="rgba(100,145,200,.18)" stroke-width="1.2" fill="none"/>
+    <!-- thin stem at top -->
+    <path d="M195 15 Q200 0 205 5" stroke="rgba(100,145,200,.3)" stroke-width="1" fill="none"/>
+  </svg>
+
+  <!-- Bottom-left leaf -->
+  <svg class="leaf-bl" viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="transform:rotate(175deg) scaleX(-1)">
+    <path d="M45 325 C85 290, 155 245, 135 130 C115 15, 45 5, 25 110 C5 215, 22 270, 45 325Z"
+          fill="rgba(120,160,210,.13)" stroke="rgba(100,145,200,.26)" stroke-width="1.5"/>
+    <path d="M45 325 L135 130" stroke="rgba(100,145,200,.22)" stroke-width="1.5"/>
+    <path d="M88 275 C77 252, 96 230, 112 208" stroke="rgba(100,145,200,.16)" stroke-width="1.2" fill="none"/>
+    <path d="M65 240 C55 218, 75 197, 92 176" stroke="rgba(100,145,200,.16)" stroke-width="1.2" fill="none"/>
+  </svg>
+
+  <!-- Three-col grid -->
+  <div class="hero-grid">
+
+    <!-- LEFT QUOTE -->
+    <div class="q-block sr left d2">
+      <span class="q-open">"</span>
+      <p class="q-text">Education is the key to unlock the golden door of freedom.</p>
+      <span class="q-close">"</span>
+      <span class="q-rule"></span>
+    </div>
+
+    <!-- CENTER LOGO -->
+    <div class="logo-col sr up">
+      <!-- Book + Star logo -->
+      <div class="logo-icon-wrap">
+        <svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"   stop-color="#1a3a6b"/>
+              <stop offset="100%" stop-color="#2a5298"/>
+            </linearGradient>
+          </defs>
+          <!-- Left book page -->
+          <rect x="10" y="26" width="25" height="34" rx="3" fill="url(#lg1)"/>
+          <!-- Right book page -->
+          <rect x="45" y="26" width="25" height="34" rx="3" fill="url(#lg1)" opacity=".75"/>
+          <!-- Spine line -->
+          <line x1="38" y1="26" x2="38" y2="60" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/>
+          <line x1="42" y1="26" x2="42" y2="60" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/>
+          <!-- Page curve left -->
+          <path d="M10 29 Q22 23 35 29" stroke="rgba(255,255,255,.5)" stroke-width="1" fill="none"/>
+          <!-- Page curve right -->
+          <path d="M45 29 Q58 23 70 29" stroke="rgba(255,255,255,.4)" stroke-width="1" fill="none"/>
+          <!-- Star -->
+          <polygon points="40,2 42.8,10 51.5,10 44.8,15.5 47.2,24 40,19 32.8,24 35.2,15.5 28.5,10 37.2,10" fill="#d4a017"/>
+          <!-- Shine on star -->
+          <circle cx="39" cy="11" r="1.5" fill="rgba(255,255,255,.45)"/>
+        </svg>
+      </div>
+      <!-- HS shimmer -->
+      <div class="hs-text">HS</div>
+    </div>
+
+    <!-- RIGHT QUOTE -->
+    <div class="q-block q-right sr right d2">
+      <span class="q-open">"</span>
+      <p class="q-text">The future belongs to those who prepare for it today.</p>
+      <span class="q-close">"</span>
+      <span class="q-rule" style="background:linear-gradient(90deg,var(--gold),transparent)"></span>
+      <div class="q-dots">
+        <div class="q-dot"></div>
+        <div class="q-dot"></div>
+        <div class="q-dot"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Scroll arrow -->
+  <div class="scroll-caret">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none"
+         stroke="rgba(26,58,107,.4)" stroke-width="2.2"
+         stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ============================================
+     TITLE SECTION
+============================================ -->
+<section class="title-sec">
+  <div class="sr up d1">
+    <h1 class="tc-label">Tuition Classes</h1>
+    <div class="name-row">
+      <span class="nr-line"></span>
+      <span class="tc-name">Shah Haniksha</span>
+      <span class="nr-line r"></span>
+    </div>
+    <span class="board-badge">
+      STD 6 TO 10 &nbsp;&nbsp;|&nbsp;&nbsp; MATHS &amp; SCIENCE<br>
+      CBSE &amp; GUJARAT BOARD
+    </span>
+  </div>
+</section>
+
+
+<!-- ============================================
+     FEATURES SECTION
+============================================ -->
+<section class="feat-sec">
+  <div class="feat-inner">
+
+    <div class="feat-header sr up">
+      <span class="feat-pill">FEATURES</span>
+    </div>
+
+    <div class="feat-box sr up d2">
+
+      <!-- 1 · Personal Attention -->
+      <div class="feat-row">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- head -->
+            <circle cx="16" cy="10.5" r="5" stroke="#1a3a6b" stroke-width="2" fill="none"/>
+            <!-- body -->
+            <path d="M6 29 C6 22.5 10.5 18 16 18 C21.5 18 26 22.5 26 29"
+                  stroke="#1a3a6b" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- star badge top-right -->
+            <polygon points="24,3 25.2,6.8 29,6.8 26.1,9.1 27.2,13 24,10.8 20.8,13 21.9,9.1 19,6.8 22.8,6.8"
+                     fill="#d4a017"/>
+          </svg>
+        </div>
+        <div class="feat-copy">
+          <h3>PERSONAL ATTENTION</h3>
+          <p>Individual focus for better understanding.</p>
+        </div>
+      </div>
+
+      <!-- 2 · Chapter-wise Tests -->
+      <div class="feat-row">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- clipboard body -->
+            <rect x="7" y="7" width="18" height="21" rx="2.5" stroke="#1a3a6b" stroke-width="2" fill="none"/>
+            <!-- clip at top -->
+            <path d="M12 7 L12 4.5 Q16 2.5 20 4.5 L20 7" stroke="#1a3a6b" stroke-width="1.8" fill="none"/>
+            <!-- check mark -->
+            <path d="M11 17 L14.5 20.5 L22 13" stroke="#1a3a6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- pencil overlay -->
+            <path d="M21 25 L26 20 L28 22 L23 27 Z" fill="#d4a017"/>
+            <path d="M21 25 L22 29 L24.5 27 Z" fill="#b88a0c"/>
+            <rect x="25.5" y="18.5" width="3.5" height="2" rx=".5" transform="rotate(-45 27 20.5)" fill="#a07010"/>
+          </svg>
+        </div>
+        <div class="feat-copy">
+          <h3>CHAPTER-WISE TEST &amp; EXAMS</h3>
+          <p>Regular chapter-wise tests and exams will be taken.</p>
+        </div>
+      </div>
+
+      <!-- 3 · Better Results -->
+      <div class="feat-row">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- bars -->
+            <rect x="4"  y="19" width="5.5" height="9" rx="1" fill="#1a3a6b" opacity=".5"/>
+            <rect x="12" y="13" width="5.5" height="15" rx="1" fill="#1a3a6b" opacity=".75"/>
+            <rect x="20" y="7"  width="5.5" height="21" rx="1" fill="#1a3a6b"/>
+            <!-- trend line -->
+            <path d="M5 21 Q11 12 19 8" stroke="#d4a017" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <!-- arrow head -->
+            <path d="M17 5.5 L21 8.5 L17 11" stroke="#d4a017" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="feat-copy">
+          <h3>BETTER RESULTS</h3>
+          <p>Proven guidance and regular practice for improved results.</p>
+        </div>
+      </div>
+
+      <!-- 4 · Home Tuition -->
+      <div class="feat-row">
+        <div class="feat-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- roof -->
+            <path d="M3 16 L16 5 L29 16" stroke="#1a3a6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- walls -->
+            <path d="M6.5 14 L6.5 28 L25.5 28 L25.5 14"
+                  stroke="#1a3a6b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                  fill="rgba(26,58,107,.07)"/>
+            <!-- door -->
+            <rect x="13" y="21" width="6" height="7" rx="1" fill="#1a3a6b" opacity=".55"/>
+            <!-- window left -->
+            <rect x="8" y="18" width="5" height="4.5" rx="1" stroke="#1a3a6b" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="feat-copy">
+          <h3>HOME TUITION AVAILABLE</h3>
+          <p>I can come to your home for tuitions.</p>
+        </div>
+      </div>
+
+    </div><!-- /.feat-box -->
+  </div>
+</section>
+
+
+<!-- ============================================
+     MOTIVATIONAL QUOTE
+============================================ -->
+<section class="quote-sec">
+  <div class="quote-sec-bg-l" aria-hidden="true">"</div>
+  <div class="quote-sec-bg-r" aria-hidden="true">"</div>
+  <div class="quote-inner sr up">
+    <span class="big-lq">"</span>
+    <span class="quote-body">A good teacher can inspire hope, ignite the imagination, and instill a love of learning.</span>
+    <span class="big-rq">"</span>
+  </div>
+</section>
+
+
+<!-- ============================================
+     LOCATION & MODE
+============================================ -->
+<section class="loc-sec">
+  <div class="loc-inner">
+
+    <div class="loc-card sr up">
+
+      <!-- Location -->
+      <div class="loc-col">
+        <div class="loc-icon-wrap">
+          <!-- map pin -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+        </div>
+        <div class="loc-lbl">Location</div>
+        <div class="loc-val">
+          Navrangpura, Satellite,<br>
+          Naranpura, Ranip,<br>
+          Nava Vadaj
+        </div>
+      </div>
+
+      <div class="loc-divider"></div>
+
+      <!-- Mode -->
+      <div class="loc-col">
+        <div class="loc-icon-wrap">
+          <!-- monitor -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 3H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h3l-1 1v1h12v-1l-1-1h3c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 13H4V5h16v11z"/>
+          </svg>
+        </div>
+        <div class="loc-lbl">Mode of Teaching</div>
+        <div class="loc-val">
+          Personal Home Tuition<br>
+          and Online Classes
+        </div>
+      </div>
+
+    </div>
+
+    <!-- English medium badge -->
+    <div class="eng-badge sr up d3">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="var(--navy)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+      </svg>
+      ONLY ENGLISH MEDIUM
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================
+     CONTACT / CTA
+============================================ -->
+<section class="contact-sec">
+  <div class="sr up">
+
+    <!-- Pulsing phone icon -->
+    <div class="phone-pulse-wrap">
+      <div class="phone-btn-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4
+            1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1
+            C9.4 21 2 13.6 2 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2
+            2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+        </svg>
+      </div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+    </div>
+
+    <p class="contact-lbl">For more queries contact</p>
+    <div class="contact-num">
+      <a href="tel:9409642084">9409642084</a>
+    </div>
+
+    <div class="cta-row">
+      <a href="tel:9409642084" class="btn-call">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4
+            1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1
+            C9.4 21 2 13.6 2 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2
+            2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+        </svg>
+        Call Now
+      </a>
+      <a href="https://wa.me/919409642084" target="_blank" rel="noopener" class="btn-wa">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="white">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099
+            -.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223
+            -.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761
+            -1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446
+            -.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075
+            -.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008
+            -.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016
+            -1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2
+            5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871
+            .118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173
+            -1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87
+            0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86
+            9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0
+            5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45
+            -4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05
+            0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945
+            L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554
+            0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+
+  </div>
+  <div class="footer-bar">© 2025 HS Tuition Classes — Shah Haniksha &nbsp;·&nbsp; All rights reserved</div>
+</section>
+
+
+<script>
+  /* ============================================
+     FLOATING PARTICLES
+  ============================================ */
+  (function () {
+    const container = document.getElementById('particles');
+    const N = 18;
+    for (let i = 0; i < N; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const sz = Math.random() * 7 + 3;
+      p.style.cssText = `
+        width:${sz}px;height:${sz}px;
+        left:${Math.random()*100}%;
+        animation-duration:${Math.random()*16+10}s;
+        animation-delay:${Math.random()*12}s;
+      `;
+      container.appendChild(p);
+    }
+  })();
+
+  /* ============================================
+     SCROLL REVEAL
+  ============================================ */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.sr').forEach(el => io.observe(el));
+
+  /* initial viewport elements */
+  setTimeout(() => {
+    document.querySelectorAll('.sr').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        el.classList.add('on');
+      }
+    });
+  }, 80);
+</script>
+
+</body>
+</html>
